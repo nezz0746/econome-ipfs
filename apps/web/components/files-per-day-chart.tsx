@@ -25,6 +25,17 @@ function formatTick(value: string): string {
   });
 }
 
+/** Full date for the tooltip label (the ticks stay short to avoid crowding). */
+function formatFullDate(value: string): string {
+  return new Date(`${value}T00:00:00Z`).toLocaleDateString(undefined, {
+    weekday: "short",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** Bar chart of files uploaded per day, oldest -> newest, left -> right. */
 export function FilesPerDayChart({ data }: { data: DayCount[] }) {
   if (data.every((d) => d.count === 0)) {
@@ -59,7 +70,7 @@ export function FilesPerDayChart({ data }: { data: DayCount[] }) {
             <ChartTooltipContent
               labelFormatter={(_, payload) => {
                 const date = payload?.[0]?.payload?.date;
-                return date ? formatTick(date) : "";
+                return date ? formatFullDate(date) : "";
               }}
             />
           }

@@ -45,6 +45,14 @@ export default async function OverviewPage() {
   let chartError: string | null = null;
   try {
     const db = getDb();
+    // Read the clock once and derive the window start from it (as a UTC date),
+    // so the SQL boundary and the JS bucketing agree on the same 30 UTC days —
+    // no dependence on the DB session timezone (`current_date`) and no
+    // midnight-rollover race between two separate clock reads.
+    const now = new Date();
+    const windowStart = new Date(now);
+    windowStart.setUTCDate(windowStart.getUTCDate() - 29);
+    const windowStartDate = windowStart.toISOString().slice(0, 10);
     const rows = await db
       .select({
         date: sql<string>`to_char(${uploads.createdAt}, 'YYYY-MM-DD')`.as(
@@ -53,9 +61,9 @@ export default async function OverviewPage() {
         count: sql<number>`count(*)::int`,
       })
       .from(uploads)
-      .where(sql`${uploads.createdAt} >= current_date - interval '29 days'`)
+      .where(sql`${uploads.createdAt} >= ${windowStartDate}::date`)
       .groupBy(sql`date`);
-    dailyCounts = buildDailyCounts(rows, new Date(), 30);
+    dailyCounts = buildDailyCounts(rows, now, 30);
   } catch (err) {
     chartError =
       err instanceof Error ? err.message : "Could not load chart data";
