@@ -4,8 +4,8 @@ export interface PublishConfig {
   gatewayUrl: string;
 }
 
-export const DEFAULT_API_URL = "https://ipfs-api.econome.studio";
-export const DEFAULT_GATEWAY_URL = "https://ipfs-gateway.econome.studio";
+export const DEFAULT_API_URL = "https://ipfs-api.nezzar.dev";
+export const DEFAULT_GATEWAY_URL = "https://ipfs-gateway.nezzar.dev";
 
 /** Strip trailing slashes so callers can join paths without doubling them. */
 export function normalizeOrigin(value: string): string {
