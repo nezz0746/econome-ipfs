@@ -75,8 +75,8 @@ happen:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `ECONOME_API_KEY` | — | Required to publish |
-| `ECONOME_API_URL` | `https://ipfs-api.econome.studio` | API origin |
-| `ECONOME_GATEWAY_URL` | `https://ipfs-gateway.econome.studio` | Used for printed URLs |
+| `ECONOME_API_URL` | `https://ipfs-api.nezzar.dev` | API origin |
+| `ECONOME_GATEWAY_URL` | `https://ipfs-gateway.nezzar.dev` | Used for printed URLs |
 
 The environment wins over the stored config on purpose, so a run against
 another cluster never depends on what happens to be in `~/.econome`. The API
